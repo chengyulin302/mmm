@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    function isOwner() {
+      return signedIn() && request.auth.token.email == 'chengyu.lin.3050@gmail.com';
+    }
+    function isTeamMember() {
+      return isOwner() || (signedIn() &&
+        exists(/databases/$(database)/documents/team_members/$(request.auth.token.email)) &&
+        get(/databases/$(database)/documents/team_members/$(request.auth.token.email)).data.active == true);
+    }
+    match /team_members/{email} {
+      allow get: if signedIn() && (isOwner() || request.auth.token.email == email);
+      allow list, create, update, delete: if isOwner();
+    }
+    match /athletes/{id} { allow read, write: if isTeamMember(); }
+    match /prescriptions/{id} { allow read, write: if isTeamMember(); }
+    match /logs/{id} { allow read, write: if isTeamMember(); }
+    match /jumps/{id} { allow read, write: if isTeamMember(); }
+    match /assessments/{id} { allow read, write: if isTeamMember(); }
+  }
+}
