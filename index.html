@@ -25,8 +25,9 @@
         <button data-page="jumps" class="nav-item"><span>↗</span>跳躍監控</button>
         <button data-page="fitness" class="nav-item"><span>◈</span>體能評估</button>
         <button data-page="reports" class="nav-item"><span>▥</span>整合報告</button>
+        <button data-page="members" class="nav-item" data-admin-only hidden><span>♧</span>共用帳號</button>
       </nav>
-      <div class="sidebar-foot"><span class="status-dot"></span><div><b>學生運動員管理系統</b><small>本機資料模式 · 僅儲存在此瀏覽器</small></div></div>
+      <div class="sidebar-foot"><span class="status-dot"></span><div><b>學生運動員管理系統</b><small id="syncStatus">連線中…</small><button id="signOut" class="button ghost" hidden>登出</button></div></div>
     </aside>
     <main class="main-area">
       <header class="topbar">
@@ -40,6 +41,8 @@
   </div>
   <div id="modalRoot"></div>
   <div class="toast" id="toast" role="status"></div>
-  <script src="app.js?v=20261214-14"></script>
+  <div id="authGate" class="auth-gate" hidden><section class="auth-card"><div class="brand-mark">AT</div><h1>學生運動員管理系統</h1><p>使用已授權的 Google 帳號登入，以讀取並共同更新團隊訓練資料。</p><button id="googleSignIn" class="button primary">使用 Google 帳號登入</button><small id="authMessage"></small></section></div>
+  <script src="app.js?v=20261214-11"></script>
+  <script type="module" src="firebase.js?v=20261214-1"></script>
 </body>
 </html>
