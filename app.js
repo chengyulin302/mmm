@@ -155,7 +155,7 @@ function exportCsv(){const rows=[['姓名','運動項目','學校／隊伍','身
 render();
 
 window.FS_APPLY_STATE=state=>{db={athletes:state.athletes||[],prescriptions:state.prescriptions||[],logs:state.logs||[],jumps:state.jumps||[],assessments:state.assessments||[]};try{localStorage.setItem(STORE,JSON.stringify(db))}catch{}render()};
-window.FS_SET_SESSION=({user,owner=false})=>{const signed=!!user;el('#app-shell')&&(el('#app-shell').hidden=!signed);el('.app-shell').hidden=!signed;el('#authGate').hidden=signed;el('#signOut').hidden=!signed;el('[data-admin-only]').hidden=!signed||!owner;if(signed){el('#syncStatus').textContent=owner?'Firestore 即時共用 · 管理員':'Firestore 即時共用';render()}};
+window.FS_SET_SESSION=({user,owner=false})=>{const signed=!!user;el('#app-shell')&&(el('#app-shell').hidden=!signed);el('.app-shell').hidden=!signed;el('#authGate').hidden=signed;el('#signOut').hidden=!signed;el('[data-admin-only]').hidden=!signed||!owner;el('.footer span:last-child').textContent=signed?'STUDENT PERFORMANCE · FIRESTORE SHARED MODE':'STUDENT PERFORMANCE · SIGN IN REQUIRED';if(signed){el('#syncStatus').textContent=owner?'Firestore 即時共用 · 管理員':'Firestore 即時共用';render()}};
 window.FS_SET_STATUS=message=>{el('#syncStatus').textContent=message};
 el('#signOut').addEventListener('click',()=>window.FS_SIGN_OUT?.());
 el('#googleSignIn').addEventListener('click',()=>window.FS_SIGN_IN?.().catch(err=>{el('#authMessage').textContent=err.message}));
