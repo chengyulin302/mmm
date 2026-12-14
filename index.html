@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10271f" />
+  <title>學生運動員管理系統</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="theme.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="學生運動員管理系統首頁">
+        <span class="brand-mark">AT</span><span class="brand-copy"><b>ATHLETE</b><b>TRACK</b><small>STUDENT PERFORMANCE</small></span>
+      </a>
+      <nav class="main-nav" aria-label="主選單">
+        <button data-page="dashboard" class="nav-item active"><span>⌂</span>團隊總覽</button>
+        <button data-page="athletes" class="nav-item"><span>◎</span>選手名單</button>
+        <button data-page="prescriptions" class="nav-item"><span>▤</span>運動處方</button>
+        <button data-page="logs" class="nav-item"><span>✎</span>訓練日誌</button>
+        <button data-page="jumps" class="nav-item"><span>↗</span>跳躍監控</button>
+        <button data-page="fitness" class="nav-item"><span>◈</span>體能評估</button>
+        <button data-page="reports" class="nav-item"><span>▥</span>整合報告</button>
+      </nav>
+      <div class="sidebar-foot"><span class="status-dot"></span><div><b>學生運動員管理系統</b><small>本機資料模式 · 僅儲存在此瀏覽器</small></div></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="開啟選單">☰</button>
+        <div class="topbar-label"><span class="eyebrow">ATHLETE PERFORMANCE</span><h1 id="pageTitle">團隊總覽</h1></div>
+        <div class="topbar-actions"><span class="date-label" id="today"></span><button class="button primary" id="quickAdd">＋ 快速新增</button></div>
+      </header>
+      <div id="pageContent" class="page-content"></div>
+      <footer class="footer"><span>學生運動員管理系統</span><span>STUDENT PERFORMANCE · LOCAL MODE</span></footer>
+    </main>
+  </div>
+  <div id="modalRoot"></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
